@@ -158,19 +158,7 @@
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
     NSString *defaultBaseURL = [defaults stringForKey:@"baseURL"];
     instance.reposadoCatalogsBaseURLString = defaultBaseURL;
-    for (NSDictionary *defaultCatalog in [defaults arrayForKey:@"defaultCatalogs"]) {
-        SICatalogMO *newCatalog = [NSEntityDescription insertNewObjectForEntityForName:@"SICatalog" inManagedObjectContext:moc];
-        NSString *defaultCatalogURL = [defaultCatalog objectForKey:@"catalogURL"];
-        NSString *newURL = [defaultCatalogURL stringByReplacingOccurrencesOfString:@"https?://swscan\\.apple\\.com"
-                                                                        withString:defaultBaseURL
-                                                                           options:NSRegularExpressionSearch
-                                                                             range:NSMakeRange(0, defaultCatalogURL.length)];
-        newCatalog.catalogURL = newURL;
-        newCatalog.catalogDisplayName = [defaultCatalog objectForKey:@"catalogDisplayName"];
-        newCatalog.catalogOSVersion = [defaultCatalog objectForKey:@"catalogOSVersion"];
-        newCatalog.isActive = [defaultCatalog objectForKey:@"enabled"];
-        [instance addCatalogsObject:newCatalog];
-    }
+    [instance addMissingDefaultCatalogs];
     
     [self setupReposadoInstance:instance];
 }
@@ -215,6 +203,9 @@
             
             if ([bundledReposadoCommitDate compare:instanceDate] == NSOrderedDescending) {
                 NSLog(@"Installed Reposado should be updated...");
+                // Pick up catalogs for macOS versions released since the last update
+                NSUInteger added = [instance addMissingDefaultCatalogs];
+                if (added > 0) NSLog(@"Added %lu new default catalog(s)", (unsigned long)added);
                 [instance updateReposado];
                 
             } else if ([bundledReposadoCommitDate compare:instanceDate] == NSOrderedAscending) {

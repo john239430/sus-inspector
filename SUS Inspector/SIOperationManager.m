@@ -584,65 +584,89 @@ static dispatch_queue_t serialQueue;
 }
 
 
+- (BOOL)isUsablePython3AtPath:(NSString *)path
+{
+    if (path.length == 0) return NO;
+    NSFileManager *fm = [NSFileManager defaultManager];
+    BOOL isDir = NO;
+    if (![fm fileExistsAtPath:path isDirectory:&isDir] || isDir) return NO;
+    if (![fm isExecutableFileAtPath:path]) return NO;
+    
+    if ([path isEqualToString:@"/usr/bin/python3"]) {
+        /*
+         /usr/bin/python3 is a stub that pops up an installer dialog
+         unless the Command Line Tools or Xcode are installed.
+         */
+        NSTask *xcodeSelect = [[NSTask alloc] init];
+        xcodeSelect.executableURL = [NSURL fileURLWithPath:@"/usr/bin/xcode-select"];
+        xcodeSelect.arguments = @[@"-p"];
+        xcodeSelect.standardOutput = [NSPipe pipe];
+        xcodeSelect.standardError = [NSPipe pipe];
+        if (![xcodeSelect launchAndReturnError:nil]) return NO;
+        [xcodeSelect waitUntilExit];
+        if (xcodeSelect.terminationStatus != 0) return NO;
+    }
+    
+    // Make sure it really is Python 3.6 or later
+    NSTask *versionCheck = [[NSTask alloc] init];
+    versionCheck.executableURL = [NSURL fileURLWithPath:path];
+    versionCheck.arguments = @[@"-c", @"import sys; sys.exit(0 if sys.version_info >= (3, 6) else 1)"];
+    versionCheck.standardOutput = [NSPipe pipe];
+    versionCheck.standardError = [NSPipe pipe];
+    if (![versionCheck launchAndReturnError:nil]) return NO;
+    [versionCheck waitUntilExit];
+    return (versionCheck.terminationStatus == 0);
+}
+
+- (NSURL *)python3URL
+{
+    /*
+     A path set by the user always wins:
+     defaults write com.hjuutilainen.SUS-Inspector python3Path /path/to/python3
+     */
+    NSString *userPath = [[NSUserDefaults standardUserDefaults] stringForKey:@"python3Path"];
+    if (userPath.length > 0) {
+        if ([self isUsablePython3AtPath:userPath]) {
+            return [NSURL fileURLWithPath:userPath];
+        }
+        NSLog(@"python3Path is set to %@ but it is not a usable Python 3. Looking elsewhere...", userPath);
+    }
+    
+    NSArray *candidates = @[
+        @"/Library/Frameworks/Python.framework/Versions/Current/bin/python3", // python.org
+        @"/opt/homebrew/bin/python3",                                          // Homebrew, Apple silicon
+        @"/usr/local/bin/python3",                                             // Homebrew, Intel / python.org symlink
+        @"/usr/local/munki/munki-python",                                      // Munki's bundled Python 3
+        @"/usr/local/munki/Python.framework/Versions/Current/bin/python3",
+        @"/usr/bin/python3",                                                   // Command Line Tools / Xcode
+    ];
+    for (NSString *path in candidates) {
+        if ([self isUsablePython3AtPath:path]) {
+            return [NSURL fileURLWithPath:path];
+        }
+    }
+    return nil;
+}
+
+
 - (void)runReposync:(SIReposadoInstanceMO *)instance
 {
     /*
-     Python 2 shenanigans
+     Find a Python 3 interpreter to run reposado with
      */
-    BOOL python2found = NO;
-    NSString *python2Path;
-    NSURL *python2URL;
-    
-    /*
-     First check if NSUserDefaults has a Python 2 path that exists. SUS Inspector default value is "/Library/Frameworks/Python.framework/Versions/2.7/bin/python2"
-     */
-    NSString *python2PathUser = [[NSUserDefaults standardUserDefaults] stringForKey:@"python2Path"];
-    BOOL isdir;
-    if ([[NSFileManager defaultManager] fileExistsAtPath:python2PathUser isDirectory:&isdir]) {
-        if (!isdir) {
-            python2Path = python2PathUser;
-            python2found = YES;
-            NSLog(@"Python 2 found at NSUserDefaults path: %@", python2PathUser);
-        } else {
-            NSLog(@"Python 2 defined as: %@ but it is a directory", python2PathUser);
-            NSAlert *pythonAlert = [[NSAlert alloc] init];
-            pythonAlert.messageText = @"Error";
-            pythonAlert.informativeText = [NSString stringWithFormat:@"Python 2 path set to \"%@\" but it is a directory.", python2PathUser];
-            [pythonAlert addButtonWithTitle:@"OK"];
-            
-            [pythonAlert runModal];
-            return;
-        }
-    } else {
-        /*
-         Check a few other known locations for existing Python 2 installation
-         */
-        NSArray *python2PathsToCheck = @[
-            @"/usr/bin/python",
-            @"/Library/Frameworks/Python.framework/Versions/2.7/bin/python2",
-            @"/usr/local/munkireport/munkireport-python2"
-        ];
-        for (NSString *path in python2PathsToCheck) {
-            if ([[NSFileManager defaultManager] fileExistsAtPath:path]) {
-                python2Path = path;
-                python2found = YES;
-                NSLog(@"Python 2 found at path: %@", path);
-                break;
-            }
-        }
-    }
-    
-    if (python2found) {
-        python2URL = [NSURL fileURLWithPath:python2Path];
-    } else {
+    NSURL *python3URL = [self python3URL];
+    if (!python3URL) {
         NSAlert *pythonAlert = [[NSAlert alloc] init];
-        pythonAlert.messageText = @"Error";
-        pythonAlert.informativeText = [NSString stringWithFormat:@"Could not find a suitable Python 2 installation and SUS Inspector needs Python 2 to work.\n\nPython 2 can be downloaded from https://www.python.org/downloads/macos/"];
+        pythonAlert.messageText = @"Python 3 not found";
+        pythonAlert.informativeText = @"SUS Inspector needs Python 3 to refresh catalogs.\n\n"
+                                      @"Install it from https://www.python.org/downloads/macos/, with Homebrew (brew install python), "
+                                      @"or by installing the Xcode Command Line Tools (xcode-select --install).\n\n"
+                                      @"To use a specific interpreter, run:\ndefaults write com.hjuutilainen.SUS-Inspector python3Path /path/to/python3";
         [pythonAlert addButtonWithTitle:@"OK"];
-        
         [pythonAlert runModal];
         return;
     }
+    NSLog(@"Using Python 3 at %@", python3URL.path);
     
     
     [self willStartOperations];
@@ -656,13 +680,18 @@ static dispatch_queue_t serialQueue;
     self.currentOperationTitle = @"Refreshing catalogs...";
     
     NSTask *task = [[NSTask alloc] init];
-    task.executableURL = python2URL;
+    task.executableURL = python3URL;
     
     NSString *reposyncPath = instance.reposyncPath;
-    task.arguments = @[reposyncPath];
+    // -u: unbuffered output so progress shows up as it happens
+    task.arguments = @[@"-u", reposyncPath];
     
     NSMutableDictionary *defaultEnv = [[NSMutableDictionary alloc] initWithDictionary:[[NSProcessInfo processInfo] environment]];
-    [defaultEnv setObject:@"YES" forKey:@"NSUnbufferedIO"] ;
+    [defaultEnv setObject:@"YES" forKey:@"NSUnbufferedIO"];
+    [defaultEnv setObject:@"1" forKey:@"PYTHONUNBUFFERED"];
+    [defaultEnv setObject:@"1" forKey:@"PYTHONDONTWRITEBYTECODE"];
+    [defaultEnv removeObjectForKey:@"PYTHONPATH"];
+    [defaultEnv removeObjectForKey:@"PYTHONHOME"];
     task.environment = defaultEnv;
     
     __block NSMutableString *standardOutput = [NSMutableString new];

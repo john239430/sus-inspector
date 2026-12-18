@@ -25,8 +25,8 @@
 /*
  The version check is based on these
  */
-#define kReposadoCurrentCommitDateString @"2019-03-07 08:06:45 -0800"
-#define kReposadoCurrentCommitHash @"ed3a860de170df65eb88affe4b6d7312d419766c"
+#define kReposadoCurrentCommitDateString @"2026-12-17 23:00:00 +0000"
+#define kReposadoCurrentCommitHash @"be50b992f214117d82ad87e5480a3ff79803c21a-py3-ipsw-3"
 
 
 /*

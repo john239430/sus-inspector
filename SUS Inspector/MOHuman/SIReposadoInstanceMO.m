@@ -17,6 +17,7 @@
 
 #import "SIReposadoInstanceMO.h"
 #import "SIReposadoConstants.h"
+#import "SICatalogMO.h"
 
 
 @interface SIReposadoInstanceMO ()
@@ -77,6 +78,41 @@
 - (NSString *)reposyncPath
 {
     return [self.reposyncURL path];
+}
+
+/*
+ Adds catalogs from the "defaultCatalogs" user default that this
+ instance doesn't have yet. Returns the number of catalogs added.
+ */
+- (NSUInteger)addMissingDefaultCatalogs
+{
+    NSManagedObjectContext *moc = self.managedObjectContext;
+    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+    NSString *baseURL = self.reposadoCatalogsBaseURLString;
+    if (baseURL.length == 0) {
+        baseURL = [defaults stringForKey:@"baseURL"];
+        self.reposadoCatalogsBaseURLString = baseURL;
+    }
+    
+    NSSet *existingURLs = [self.catalogs valueForKeyPath:@"catalogURL"];
+    NSUInteger added = 0;
+    for (NSDictionary *defaultCatalog in [defaults arrayForKey:@"defaultCatalogs"]) {
+        NSString *defaultCatalogURL = [defaultCatalog objectForKey:@"catalogURL"];
+        NSString *newURL = [defaultCatalogURL stringByReplacingOccurrencesOfString:@"https?://swscan\\.apple\\.com"
+                                                                        withString:baseURL
+                                                                           options:NSRegularExpressionSearch
+                                                                             range:NSMakeRange(0, defaultCatalogURL.length)];
+        if ([existingURLs containsObject:newURL]) continue;
+        
+        SICatalogMO *newCatalog = [NSEntityDescription insertNewObjectForEntityForName:@"SICatalog" inManagedObjectContext:moc];
+        newCatalog.catalogURL = newURL;
+        newCatalog.catalogDisplayName = [defaultCatalog objectForKey:@"catalogDisplayName"];
+        newCatalog.catalogOSVersion = [defaultCatalog objectForKey:@"catalogOSVersion"];
+        newCatalog.isActive = [defaultCatalog objectForKey:@"enabled"];
+        [self addCatalogsObject:newCatalog];
+        added++;
+    }
+    return added;
 }
 
 - (NSURL *)getLocalFileURLFromRemoteURL:(NSURL *)url

@@ -15,6 +15,33 @@ To do this, modify the base URL before launching SUS Inspector for the first tim
 Or edit the URL's manually on the first run setup window.
 
 
+### REQUIREMENTS
+
+SUS Inspector runs its bundled copy of Reposado (in the `reposado` directory, ported to Python 3) with Python 3.6 or later. It looks for Python 3 in these places, in order:
+
+* `/Library/Frameworks/Python.framework/Versions/Current/bin/python3` ([python.org](https://www.python.org/downloads/macos/))
+* `/opt/homebrew/bin/python3` and `/usr/local/bin/python3` (Homebrew)
+* `/usr/local/munki/munki-python` (Munki)
+* `/usr/bin/python3` (Xcode or the Command Line Tools: `xcode-select --install`)
+
+To use a different interpreter:
+
+    $ defaults write com.hjuutilainen.SUS-Inspector python3Path /path/to/python3
+
+### CATALOGS
+
+The default catalogs cover every macOS release with a Software Update catalog, from 10.4 Tiger through macOS 27 Golden Gate. They also include the Public Beta, Developer Beta and AppleSeed for IT catalogs for macOS 12 and later. Full macOS installers (`InstallAssistant.pkg`) appear as products in these catalogs.
+
+Two more catalogs list restore images (IPSWs), read from Apple's own feeds:
+
+* **IPSW: Mac (Apple silicon)**: from `mesu.apple.com`. Apple only lists the current macOS restore image here.
+* **IPSW: iPhone, iPad, iPod touch, Apple TV, HomePod**: from the feed Finder uses to restore devices. It covers every device model, from iPhone OS 1.1.4 to the current release.
+
+Restore images that later drop out of a feed are kept and marked deprecated. Apple doesn't publish IPSWs for Apple Watch or Apple Vision Pro.
+
+Existing installations pick up new default catalogs automatically the first time an updated app launches.
+
+
 ### KNOWN ISSUES
 
 * There's no way to cancel an active package download.

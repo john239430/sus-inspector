@@ -98,25 +98,16 @@
 {
     // Delete catalogs
     NSManagedObjectContext *moc = [(SIAppDelegate *)[NSApp delegate] managedObjectContext];
-    for (SICatalogMO *aCatalog in self.reposadoInstance.catalogs) {
+    NSSet *oldCatalogs = [self.reposadoInstance.catalogs copy];
+    [self.reposadoInstance removeCatalogs:oldCatalogs];
+    for (SICatalogMO *aCatalog in oldCatalogs) {
         [moc deleteObject:aCatalog];
     }
     
     // Set default catalogs
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
-    NSString *defaultBaseURL = [defaults stringForKey:@"baseURL"];
-    self.reposadoInstance.reposadoCatalogsBaseURLString = defaultBaseURL;
-    for (NSDictionary *defaultCatalog in [defaults arrayForKey:@"defaultCatalogs"]) {
-        SICatalogMO *newCatalog = [NSEntityDescription insertNewObjectForEntityForName:@"SICatalog" inManagedObjectContext:moc];
-        NSString *defaultCatalogURL = [defaultCatalog objectForKey:@"catalogURL"];
-        NSString *newURL = [defaultCatalogURL stringByReplacingOccurrencesOfString:@"http://swscan.apple.com"
-                                                                        withString:defaultBaseURL];
-        newCatalog.catalogURL = newURL;
-        newCatalog.catalogDisplayName = [defaultCatalog objectForKey:@"catalogDisplayName"];
-        newCatalog.catalogOSVersion = [defaultCatalog objectForKey:@"catalogOSVersion"];
-        newCatalog.isActive = [defaultCatalog objectForKey:@"enabled"];
-        [self.reposadoInstance addCatalogsObject:newCatalog];
-    }
+    self.reposadoInstance.reposadoCatalogsBaseURLString = [defaults stringForKey:@"baseURL"];
+    [self.reposadoInstance addMissingDefaultCatalogs];
 }
 
 - (NSURL *)showSavePanel:(NSString *)fileName

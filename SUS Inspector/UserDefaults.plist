@@ -2,29 +2,411 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>python2Path</key>
-	<string>/Library/Frameworks/Python.framework/Versions/2.7/bin/python2</string>
-	<key>includeDeprecatedInProductGroups</key>
-	<false/>
-	<key>pkginfoPrefillVersion</key>
-	<true/>
-	<key>pkginfoPrefillDisplayName</key>
-	<true/>
-	<key>pkginfoPrefillDescription</key>
-	<false/>
-	<key>pkginfoPrefillDescriptionType</key>
-	<integer>0</integer>
-	<key>pkginfoUnattendedInstall</key>
-	<false/>
-	<key>pkginfoFileExtensions</key>
+	<key>baseURL</key>
+	<string>https://swscan.apple.com</string>
+	<key>defaultCatalogs</key>
 	<array>
-		<string>.plist</string>
-		<string>.pkginfo</string>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>Golden Gate</string>
+			<key>catalogOSVersion</key>
+			<string>27</string>
+			<key>catalogURL</key>
+			<string>https://swscan.apple.com/content/catalogs/others/index-27-26-15-14-13-12-10.16-10.15-10.14-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog.gz</string>
+			<key>enabled</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>Tahoe</string>
+			<key>catalogOSVersion</key>
+			<string>26</string>
+			<key>catalogURL</key>
+			<string>https://swscan.apple.com/content/catalogs/others/index-26-15-14-13-12-10.16-10.15-10.14-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog.gz</string>
+			<key>enabled</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>Sequoia</string>
+			<key>catalogOSVersion</key>
+			<string>15</string>
+			<key>catalogURL</key>
+			<string>https://swscan.apple.com/content/catalogs/others/index-15-14-13-12-10.16-10.15-10.14-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog.gz</string>
+			<key>enabled</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>Sonoma</string>
+			<key>catalogOSVersion</key>
+			<string>14</string>
+			<key>catalogURL</key>
+			<string>https://swscan.apple.com/content/catalogs/others/index-14-13-12-10.16-10.15-10.14-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog.gz</string>
+			<key>enabled</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>Ventura</string>
+			<key>catalogOSVersion</key>
+			<string>13</string>
+			<key>catalogURL</key>
+			<string>https://swscan.apple.com/content/catalogs/others/index-13-12-10.16-10.15-10.14-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog.gz</string>
+			<key>enabled</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>Monterey</string>
+			<key>catalogOSVersion</key>
+			<string>12</string>
+			<key>catalogURL</key>
+			<string>https://swscan.apple.com/content/catalogs/others/index-12-10.16-10.15-10.14-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog.gz</string>
+			<key>enabled</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>Big Sur</string>
+			<key>catalogOSVersion</key>
+			<string>10.16</string>
+			<key>catalogURL</key>
+			<string>https://swscan.apple.com/content/catalogs/others/index-10.16-10.15-10.14-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog.gz</string>
+			<key>enabled</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>Catalina</string>
+			<key>catalogOSVersion</key>
+			<string>10.15</string>
+			<key>catalogURL</key>
+			<string>https://swscan.apple.com/content/catalogs/others/index-10.15-10.14-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog</string>
+			<key>enabled</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>Mojave</string>
+			<key>catalogOSVersion</key>
+			<string>10.14</string>
+			<key>catalogURL</key>
+			<string>https://swscan.apple.com/content/catalogs/others/index-10.14-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog</string>
+			<key>enabled</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>High Sierra</string>
+			<key>catalogOSVersion</key>
+			<string>10.13</string>
+			<key>catalogURL</key>
+			<string>https://swscan.apple.com/content/catalogs/others/index-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog</string>
+			<key>enabled</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>Sierra</string>
+			<key>catalogOSVersion</key>
+			<string>10.12</string>
+			<key>catalogURL</key>
+			<string>https://swscan.apple.com/content/catalogs/others/index-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog</string>
+			<key>enabled</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>El Capitan</string>
+			<key>catalogOSVersion</key>
+			<string>10.11</string>
+			<key>catalogURL</key>
+			<string>https://swscan.apple.com/content/catalogs/others/index-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog</string>
+			<key>enabled</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>Yosemite</string>
+			<key>catalogOSVersion</key>
+			<string>10.10</string>
+			<key>catalogURL</key>
+			<string>https://swscan.apple.com/content/catalogs/others/index-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog</string>
+			<key>enabled</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>Mavericks</string>
+			<key>catalogOSVersion</key>
+			<string>10.9</string>
+			<key>catalogURL</key>
+			<string>https://swscan.apple.com/content/catalogs/others/index-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog</string>
+			<key>enabled</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>Mountain Lion</string>
+			<key>catalogOSVersion</key>
+			<string>10.8</string>
+			<key>catalogURL</key>
+			<string>http://swscan.apple.com/content/catalogs/others/index-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog</string>
+			<key>enabled</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>Lion</string>
+			<key>catalogOSVersion</key>
+			<string>10.7</string>
+			<key>catalogURL</key>
+			<string>http://swscan.apple.com/content/catalogs/others/index-lion-snowleopard-leopard.merged-1.sucatalog</string>
+			<key>enabled</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>Snow Leopard</string>
+			<key>catalogOSVersion</key>
+			<string>10.6</string>
+			<key>catalogURL</key>
+			<string>http://swscan.apple.com/content/catalogs/others/index-leopard-snowleopard.merged-1.sucatalog</string>
+			<key>enabled</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>Leopard</string>
+			<key>catalogOSVersion</key>
+			<string>10.5</string>
+			<key>catalogURL</key>
+			<string>http://swscan.apple.com/content/catalogs/others/index-leopard.merged-1.sucatalog</string>
+			<key>enabled</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>index.sucatalog</string>
+			<key>catalogOSVersion</key>
+			<string>10.4</string>
+			<key>catalogURL</key>
+			<string>http://swscan.apple.com/content/catalogs/index.sucatalog</string>
+			<key>enabled</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>index-1.sucatalog</string>
+			<key>catalogOSVersion</key>
+			<string>10.4</string>
+			<key>catalogURL</key>
+			<string>http://swscan.apple.com/content/catalogs/index-1.sucatalog</string>
+			<key>enabled</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>IPSW: Mac (Apple silicon)</string>
+			<key>catalogOSVersion</key>
+			<string>ipsw mac</string>
+			<key>catalogURL</key>
+			<string>https://mesu.apple.com/assets/macos/com_apple_macOSIPSW/com_apple_macOSIPSW.xml</string>
+			<key>enabled</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>IPSW: iPhone, iPad, iPod touch, Apple TV, HomePod</string>
+			<key>catalogOSVersion</key>
+			<string>ipsw devices</string>
+			<key>catalogURL</key>
+			<string>https://itunes.apple.com/WebObjects/MZStore.woa/wa/com.apple.jingle.appserver.client.MZITunesClientCheck/version</string>
+			<key>enabled</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>Golden Gate Public Beta</string>
+			<key>catalogOSVersion</key>
+			<string>27 beta</string>
+			<key>catalogURL</key>
+			<string>https://swscan.apple.com/content/catalogs/others/index-27beta-27-26-15-14-13-12-10.16-10.15-10.14-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog.gz</string>
+			<key>enabled</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>Golden Gate Developer Beta</string>
+			<key>catalogOSVersion</key>
+			<string>27 seed</string>
+			<key>catalogURL</key>
+			<string>https://swscan.apple.com/content/catalogs/others/index-27seed-27-26-15-14-13-12-10.16-10.15-10.14-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog.gz</string>
+			<key>enabled</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>Golden Gate AppleSeed for IT</string>
+			<key>catalogOSVersion</key>
+			<string>27 customerseed</string>
+			<key>catalogURL</key>
+			<string>https://swscan.apple.com/content/catalogs/others/index-27customerseed-27-26-15-14-13-12-10.16-10.15-10.14-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog.gz</string>
+			<key>enabled</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>Tahoe Public Beta</string>
+			<key>catalogOSVersion</key>
+			<string>26 beta</string>
+			<key>catalogURL</key>
+			<string>https://swscan.apple.com/content/catalogs/others/index-26beta-26-15-14-13-12-10.16-10.15-10.14-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog.gz</string>
+			<key>enabled</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>Tahoe Developer Beta</string>
+			<key>catalogOSVersion</key>
+			<string>26 seed</string>
+			<key>catalogURL</key>
+			<string>https://swscan.apple.com/content/catalogs/others/index-26seed-26-15-14-13-12-10.16-10.15-10.14-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog.gz</string>
+			<key>enabled</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>Tahoe AppleSeed for IT</string>
+			<key>catalogOSVersion</key>
+			<string>26 customerseed</string>
+			<key>catalogURL</key>
+			<string>https://swscan.apple.com/content/catalogs/others/index-26customerseed-26-15-14-13-12-10.16-10.15-10.14-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog.gz</string>
+			<key>enabled</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>Sequoia Public Beta</string>
+			<key>catalogOSVersion</key>
+			<string>15 beta</string>
+			<key>catalogURL</key>
+			<string>https://swscan.apple.com/content/catalogs/others/index-15beta-15-14-13-12-10.16-10.15-10.14-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog.gz</string>
+			<key>enabled</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>Sequoia Developer Beta</string>
+			<key>catalogOSVersion</key>
+			<string>15 seed</string>
+			<key>catalogURL</key>
+			<string>https://swscan.apple.com/content/catalogs/others/index-15seed-15-14-13-12-10.16-10.15-10.14-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog.gz</string>
+			<key>enabled</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>Sequoia AppleSeed for IT</string>
+			<key>catalogOSVersion</key>
+			<string>15 customerseed</string>
+			<key>catalogURL</key>
+			<string>https://swscan.apple.com/content/catalogs/others/index-15customerseed-15-14-13-12-10.16-10.15-10.14-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog.gz</string>
+			<key>enabled</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>Sonoma Public Beta</string>
+			<key>catalogOSVersion</key>
+			<string>14 beta</string>
+			<key>catalogURL</key>
+			<string>https://swscan.apple.com/content/catalogs/others/index-14beta-14-13-12-10.16-10.15-10.14-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog.gz</string>
+			<key>enabled</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>Sonoma Developer Beta</string>
+			<key>catalogOSVersion</key>
+			<string>14 seed</string>
+			<key>catalogURL</key>
+			<string>https://swscan.apple.com/content/catalogs/others/index-14seed-14-13-12-10.16-10.15-10.14-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog.gz</string>
+			<key>enabled</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>Sonoma AppleSeed for IT</string>
+			<key>catalogOSVersion</key>
+			<string>14 customerseed</string>
+			<key>catalogURL</key>
+			<string>https://swscan.apple.com/content/catalogs/others/index-14customerseed-14-13-12-10.16-10.15-10.14-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog.gz</string>
+			<key>enabled</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>Ventura Public Beta</string>
+			<key>catalogOSVersion</key>
+			<string>13 beta</string>
+			<key>catalogURL</key>
+			<string>https://swscan.apple.com/content/catalogs/others/index-13beta-13-12-10.16-10.15-10.14-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog.gz</string>
+			<key>enabled</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>Ventura Developer Beta</string>
+			<key>catalogOSVersion</key>
+			<string>13 seed</string>
+			<key>catalogURL</key>
+			<string>https://swscan.apple.com/content/catalogs/others/index-13seed-13-12-10.16-10.15-10.14-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog.gz</string>
+			<key>enabled</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>Ventura AppleSeed for IT</string>
+			<key>catalogOSVersion</key>
+			<string>13 customerseed</string>
+			<key>catalogURL</key>
+			<string>https://swscan.apple.com/content/catalogs/others/index-13customerseed-13-12-10.16-10.15-10.14-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog.gz</string>
+			<key>enabled</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>Monterey Public Beta</string>
+			<key>catalogOSVersion</key>
+			<string>12 beta</string>
+			<key>catalogURL</key>
+			<string>https://swscan.apple.com/content/catalogs/others/index-12beta-12-10.16-10.15-10.14-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog.gz</string>
+			<key>enabled</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>Monterey Developer Beta</string>
+			<key>catalogOSVersion</key>
+			<string>12 seed</string>
+			<key>catalogURL</key>
+			<string>https://swscan.apple.com/content/catalogs/others/index-12seed-12-10.16-10.15-10.14-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog.gz</string>
+			<key>enabled</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>catalogDisplayName</key>
+			<string>Monterey AppleSeed for IT</string>
+			<key>catalogOSVersion</key>
+			<string>12 customerseed</string>
+			<key>catalogURL</key>
+			<string>https://swscan.apple.com/content/catalogs/others/index-12customerseed-12-10.16-10.15-10.14-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog.gz</string>
+			<key>enabled</key>
+			<true/>
+		</dict>
 	</array>
-	<key>pkginfoDefaultFileExtension</key>
-	<string>.plist</string>
-	<key>pkginfoAddMetadata</key>
-	<true/>
 	<key>defaultMunkiCatalogs</key>
 	<array>
 		<dict>
@@ -34,163 +416,33 @@
 			<string>testing</string>
 		</dict>
 	</array>
-	<key>baseURL</key>
-	<string>https://swscan.apple.com</string>
-	<key>defaultCatalogs</key>
+	<key>includeDeprecatedInProductGroups</key>
+	<false/>
+	<key>pkginfoAddMetadata</key>
+	<true/>
+	<key>pkginfoDefaultFileExtension</key>
+	<string>.plist</string>
+	<key>pkginfoFileExtensions</key>
 	<array>
-		<dict>
-			<key>catalogOSVersion</key>
-			<string>12</string>
-			<key>catalogURL</key>
-			<string>https://swscan.apple.com/content/catalogs/others/index-12-10.16-10.15-10.14-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog.gz</string>
-			<key>catalogDisplayName</key>
-			<string>Monterey</string>
-			<key>enabled</key>
-			<true/>
-		</dict>
-		<dict>
-			<key>catalogOSVersion</key>
-			<string>10.16</string>
-			<key>catalogURL</key>
-			<string>https://swscan.apple.com/content/catalogs/others/index-10.16-10.15-10.14-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog.gz</string>
-			<key>catalogDisplayName</key>
-			<string>Big Sur</string>
-			<key>enabled</key>
-			<true/>
-		</dict>
-		<dict>
-			<key>catalogOSVersion</key>
-			<string>10.15</string>
-			<key>catalogURL</key>
-			<string>https://swscan.apple.com/content/catalogs/others/index-10.15-10.14-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog</string>
-			<key>catalogDisplayName</key>
-			<string>Catalina</string>
-			<key>enabled</key>
-			<true/>
-		</dict>
-		<dict>
-			<key>catalogOSVersion</key>
-			<string>10.14</string>
-			<key>catalogURL</key>
-			<string>https://swscan.apple.com/content/catalogs/others/index-10.14-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog</string>
-			<key>catalogDisplayName</key>
-			<string>Mojave</string>
-			<key>enabled</key>
-			<true/>
-		</dict>
-		<dict>
-			<key>catalogOSVersion</key>
-			<string>10.13</string>
-			<key>catalogURL</key>
-			<string>https://swscan.apple.com/content/catalogs/others/index-10.13-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog</string>
-			<key>catalogDisplayName</key>
-			<string>High Sierra</string>
-			<key>enabled</key>
-			<false/>
-		</dict>
-		<dict>
-			<key>catalogOSVersion</key>
-			<string>10.12</string>
-			<key>catalogURL</key>
-			<string>https://swscan.apple.com/content/catalogs/others/index-10.12-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog</string>
-			<key>catalogDisplayName</key>
-			<string>Sierra</string>
-			<key>enabled</key>
-			<false/>
-		</dict>
-		<dict>
-			<key>catalogOSVersion</key>
-			<string>10.11</string>
-			<key>catalogURL</key>
-			<string>https://swscan.apple.com/content/catalogs/others/index-10.11-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog</string>
-			<key>catalogDisplayName</key>
-			<string>El Capitan</string>
-			<key>enabled</key>
-			<false/>
-		</dict>
-		<dict>
-			<key>catalogOSVersion</key>
-			<string>10.10</string>
-			<key>catalogURL</key>
-			<string>https://swscan.apple.com/content/catalogs/others/index-10.10-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog</string>
-			<key>catalogDisplayName</key>
-			<string>Yosemite</string>
-			<key>enabled</key>
-			<false/>
-		</dict>
-		<dict>
-			<key>catalogOSVersion</key>
-			<string>10.9</string>
-			<key>catalogURL</key>
-			<string>https://swscan.apple.com/content/catalogs/others/index-10.9-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog</string>
-			<key>catalogDisplayName</key>
-			<string>Mavericks</string>
-			<key>enabled</key>
-			<false/>
-		</dict>
-		<dict>
-			<key>catalogOSVersion</key>
-			<string>10.8</string>
-			<key>catalogURL</key>
-			<string>http://swscan.apple.com/content/catalogs/others/index-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog</string>
-			<key>catalogDisplayName</key>
-			<string>Mountain Lion</string>
-			<key>enabled</key>
-			<false/>
-		</dict>
-		<dict>
-			<key>catalogOSVersion</key>
-			<string>10.7</string>
-			<key>catalogURL</key>
-			<string>http://swscan.apple.com/content/catalogs/others/index-lion-snowleopard-leopard.merged-1.sucatalog</string>
-			<key>catalogDisplayName</key>
-			<string>Lion</string>
-			<key>enabled</key>
-			<false/>
-		</dict>
-		<dict>
-			<key>catalogOSVersion</key>
-			<string>10.6</string>
-			<key>catalogURL</key>
-			<string>http://swscan.apple.com/content/catalogs/others/index-leopard-snowleopard.merged-1.sucatalog</string>
-			<key>catalogDisplayName</key>
-			<string>Snow Leopard</string>
-			<key>enabled</key>
-			<false/>
-		</dict>
-		<dict>
-			<key>catalogOSVersion</key>
-			<string>10.5</string>
-			<key>catalogURL</key>
-			<string>http://swscan.apple.com/content/catalogs/others/index-leopard.merged-1.sucatalog</string>
-			<key>catalogDisplayName</key>
-			<string>Leopard</string>
-			<key>enabled</key>
-			<false/>
-		</dict>
-		<dict>
-			<key>catalogOSVersion</key>
-			<string>10.4</string>
-			<key>catalogURL</key>
-			<string>http://swscan.apple.com/content/catalogs/index.sucatalog</string>
-			<key>catalogDisplayName</key>
-			<string>index.sucatalog</string>
-			<key>enabled</key>
-			<false/>
-		</dict>
-		<dict>
-			<key>catalogOSVersion</key>
-			<string>10.4</string>
-			<key>catalogURL</key>
-			<string>http://swscan.apple.com/content/catalogs/index-1.sucatalog</string>
-			<key>catalogDisplayName</key>
-			<string>index-1.sucatalog</string>
-			<key>enabled</key>
-			<false/>
-		</dict>
+		<string>.plist</string>
+		<string>.pkginfo</string>
 	</array>
+	<key>pkginfoPrefillDescription</key>
+	<false/>
+	<key>pkginfoPrefillDescriptionType</key>
+	<integer>0</integer>
+	<key>pkginfoPrefillDisplayName</key>
+	<true/>
+	<key>pkginfoPrefillVersion</key>
+	<true/>
+	<key>pkginfoUnattendedInstall</key>
+	<false/>
+	<key>python3Path</key>
+	<string></string>
 	<key>reposadoDefaults</key>
 	<dict>
+		<key>AdditionalCurlOptions</key>
+		<array/>
 		<key>AppleCatalogURLs</key>
 		<array>
 			<string>http://swscan.apple.com/content/catalogs/index.sucatalog</string>
@@ -199,15 +451,13 @@
 			<string>http://swscan.apple.com/content/catalogs/others/index-lion-snowleopard-leopard.merged-1.sucatalog</string>
 			<string>http://swscan.apple.com/content/catalogs/others/index-mountainlion-lion-snowleopard-leopard.merged-1.sucatalog</string>
 		</array>
-		<key>AdditionalCurlOptions</key>
-		<array/>
+		<key>CurlPath</key>
+		<string>/usr/bin/curl</string>
 		<key>PreferredLocalizations</key>
 		<array>
 			<string>English</string>
 			<string>en</string>
 		</array>
-		<key>CurlPath</key>
-		<string>/usr/bin/curl</string>
 	</dict>
 </dict>
 </plist>

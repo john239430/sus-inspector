@@ -35,5 +35,6 @@
 - (NSDictionary *)productInfoDictionary;
 - (BOOL)updateReposado;
 - (BOOL)configureReposado;
+- (NSUInteger)addMissingDefaultCatalogs;
 
 @end

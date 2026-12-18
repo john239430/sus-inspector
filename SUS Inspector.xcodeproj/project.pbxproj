@@ -593,7 +593,6 @@
 				ORGANIZATIONNAME = "Hannes Juutilainen";
 				TargetAttributes = {
 					F5E06E3816E473FF008B7831 = {
-						DevelopmentTeam = 8XXWJ76X9Y;
 						ProvisioningStyle = Manual;
 						SystemCapabilities = {
 							com.apple.HardenedRuntime = {
@@ -683,7 +682,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/bash;
-			shellScript = "# ==========================================================\n#  This script creates a .bundle from included reposado\n# ==========================================================\n\n# Clean the current output directory\nREPOSADO_OUT=\"${BUILT_PRODUCTS_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/reposado.bundle/\"\nif [[ -d \"${REPOSADO_OUT}\" ]]; then\n    rm -rf \"${REPOSADO_OUT}\"\nfi\n\n# Run a git checkout-index for the reposado submodule\ncd \"${SRCROOT}/reposado\"; git checkout-index --prefix=\"${REPOSADO_OUT}\" -a\n\n# Exit with the git checkout-index exit code\nexit $?\n";
+			shellScript = "# ==========================================================\n#  This script creates a .bundle from included reposado\n# ==========================================================\n\n# Clean the current output directory\nREPOSADO_OUT=\"${BUILT_PRODUCTS_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/reposado.bundle/\"\nif [[ -d \"${REPOSADO_OUT}\" ]]; then\n    rm -rf \"${REPOSADO_OUT}\"\nfi\n\n# Copy the bundled (Python 3) reposado\nmkdir -p \"${REPOSADO_OUT}\"\nrsync -a --exclude='.git' --exclude='__pycache__' --exclude='*.pyc' --exclude='preferences.plist' \"${SRCROOT}/reposado/\" \"${REPOSADO_OUT}\"\n\nexit $?\n";
 		};
 		F5E06E5A16E473FF008B7831 /* ShellScript */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -915,9 +914,11 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CODE_SIGN_IDENTITY = "Developer ID Application";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
 				DEVELOPMENT_TEAM = 8XXWJ76X9Y;
+				"DEVELOPMENT_TEAM[sdk=macosx*]" = "";
 				DSTROOT = build;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
@@ -939,9 +940,11 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CODE_SIGN_IDENTITY = "Developer ID Application";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
 				DEVELOPMENT_TEAM = 8XXWJ76X9Y;
+				"DEVELOPMENT_TEAM[sdk=macosx*]" = "";
 				DSTROOT = build;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
